@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --accent: #00f5d4;
+    --accent2: #7c3aed;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#0a0a0f] text-gray-100 antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-[#0a0a0f];
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #00f5d4;
+    border-radius: 3px;
+  }
+}
+
+@layer utilities {
+  .text-accent {
+    color: #00f5d4;
+  }
+  .border-accent {
+    border-color: #00f5d4;
+  }
+  .bg-accent {
+    background-color: #00f5d4;
+  }
+  .glow {
+    box-shadow: 0 0 20px rgba(0, 245, 212, 0.3);
+  }
+  .glow-text {
+    text-shadow: 0 0 20px rgba(0, 245, 212, 0.5);
+  }
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #00f5d4, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
