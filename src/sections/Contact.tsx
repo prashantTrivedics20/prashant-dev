@@ -2,6 +2,11 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "../hooks/useInView";
 import { Mail, Phone, Send, Github, Linkedin, MapPin } from "lucide-react";
+import emailjs from "@emailjs/browser";
+
+const EMAILJS_SERVICE_ID = "service_exhwjwa";
+const EMAILJS_TEMPLATE_ID = "template_qcq90rp";
+const EMAILJS_PUBLIC_KEY = "Mx7S3M6R2aKNkL18U";
 
 export default function Contact() {
   const { ref, inView } = useInView();
@@ -12,20 +17,20 @@ export default function Contact() {
     e.preventDefault();
     setStatus("sending");
     try {
-      const res = await fetch("https://prashant-dev-backend.onrender.com/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setStatus("sent");
-        setForm({ name: "", email: "", message: "" });
-        setTimeout(() => setStatus("idle"), 4000);
-      } else {
-        setStatus("error");
-        setTimeout(() => setStatus("idle"), 4000);
-      }
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          title: "Portfolio Contact",
+        },
+        EMAILJS_PUBLIC_KEY
+      );
+      setStatus("sent");
+      setForm({ name: "", email: "", message: "" });
+      setTimeout(() => setStatus("idle"), 4000);
     } catch {
       setStatus("error");
       setTimeout(() => setStatus("idle"), 4000);
